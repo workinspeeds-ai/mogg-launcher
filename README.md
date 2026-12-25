@@ -1,4 +1,8 @@
 <p align="center">
+  <a href="./free/"><img src="free-source.svg" width="342" alt="Исходный код Free"></a>
+</p>
+
+<p align="center">
   <img src="icon.png" width="120" alt="Mogg Launcher">
 </p>
 
@@ -15,11 +19,9 @@
   <a href="https://discord.gg/GNxNYzQY8">Discord</a>
 </p>
 
-## Исходный код Free
+**[Mogg Free 2.19.17 для Windows](free/)** · [Условия использования кода](free/README.md#условия)
 
-[Посмотреть исходники Mogg Free 2.19.17 для Windows](free/) · [Условия использования](free/README.md#условия)
-
-Код опубликован для ознакомления. Готовые программы и бинарные ресурсы в эту папку не входят.
+Исходники опубликованы для ознакомления. Готовые программы и бинарные ресурсы в эту папку не входят.
 
 ![Главный экран](screenshots/1-home.png)
 

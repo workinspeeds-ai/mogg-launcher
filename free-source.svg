@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="342" height="54" viewBox="0 0 342 54" role="img" aria-labelledby="title">
+  <title id="title">Исходный код Free</title>
+  <defs>
+    <linearGradient id="mint" x1="0" x2="1" y1="0" y2="0.35">
+      <stop stop-color="#9AF3D4"/>
+      <stop offset="1" stop-color="#5ADABD"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="341" height="53" rx="15" fill="url(#mint)" stroke="#47BCA2"/>
+  <g fill="none" stroke="#0A2823" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m37 20-7 7 7 7m13-14 7 7-7 7M46.5 16l-6 22"/>
+    <path d="M288 27h21m-8-8 8 8-8 8"/>
+  </g>
+  <text x="171" y="34" fill="#0A2823" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="middle">Исходный код Free</text>
+</svg>
