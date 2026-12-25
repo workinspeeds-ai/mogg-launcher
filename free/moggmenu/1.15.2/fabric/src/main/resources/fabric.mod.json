@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "moggmenu",
+  "version": "1.0.0",
+  "name": "Mogg Menu",
+  "description": "Фоны главного меню от Mogg Launcher.",
+  "authors": ["Mogg Launcher"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "mixins": ["moggmenu.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.12.0",
+    "minecraft": ">=1.15 <1.16"
+  }
+}

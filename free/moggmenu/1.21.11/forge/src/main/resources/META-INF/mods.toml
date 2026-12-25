@@ -1,0 +1,11 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All-Rights-Reserved"
+showAsResourcePack=false
+
+[[mods]]
+modId="moggmenu"
+version="1.0.0"
+displayName="Mogg Menu"
+authors="Mogg Launcher"
+description='''Фоны главного меню от Mogg Launcher.'''

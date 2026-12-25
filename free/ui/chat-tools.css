@@ -1,0 +1,31 @@
+.mt-bar:not([hidden]),.mt-actions,.mt-footer {display:flex;align-items:center;gap:8px}
+.mt-bar:not([hidden]) {padding:6px 15px;border-bottom:1px solid var(--line);background:rgba(127,127,162,.055);font-size:13px;font-weight:700;flex-wrap:wrap}
+.mt-bar>svg {width:19px;height:19px;fill:none;stroke:var(--accent);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.mt-state {font-size:12px;margin-right:auto}
+.mt-btn,.mt-small {cursor:pointer;color:var(--accent);font:inherit;background:transparent;border:0;border-radius:8px;padding:5px 7px;transition:background .16s}
+.mt-btn:hover,.mt-small:hover {background:#8882}
+.mt-btn.mt-x {font:22px/1 sans-serif;margin-left:auto}
+.mt-x,.mt-off,.mt-footer span {color:var(--muted)}
+.mt-result {display:flex;flex-direction:column;align-items:flex-start;gap:3px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:14px}
+.fr-msg:not(.mt-replaced) .mt-result {border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
+.mt-small {color:inherit;opacity:.76;text-decoration:underline;text-underline-offset:2px;font-size:11px;padding:2px 0}
+#frMsgs:not(.mt-original) .mt-replaced .fr-msg-t,.mt-original .mt-result:not(.mt-single) {display:none}
+.mt-dialog.modal-card {max-width:calc(100vw - 32px);width:480px}
+.mt-dialog .m-head {align-items:center;margin-bottom:12px}
+.mt-dialog .m-head h2 {margin:0;font-size:19px}
+.mt-dialog .m-x {font-size:23px}
+.mt-description,.mt-preview {font-size:14px;line-height:1.55;margin:14px 0;color:var(--muted)}
+.mt-preview,.mt-select {color:var(--text);padding:11px 14px;background:#8882;border-radius:12px}
+.mt-preview {overflow:auto;max-height:125px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mt-select {width:100%;font-size:14px;border:1px solid var(--line)}
+.mt-select option {color:#eef0fa;background:#181920}
+.mt-actions,.mt-footer {flex-wrap:wrap;margin-top:16px;justify-content:flex-end}
+.mt-play {color:white;background:#d82332;font-size:16px;border-radius:10px;padding:7px 15px}
+.mt-play-hint {font-size:12px}
+.mt-player.modal-card {width:min(850px,calc(155vh - 306px));min-width:320px}
+.mt-frame {display:block;border:0;width:100%;aspect-ratio:16/9;min-height:200px;background:#101115;border-radius:12px}
+.mt-footer {font-size:13px}
+body.mogg-mini .mt-bar:not([hidden]) {font-size:12px;padding:5px 8px;gap:4px}
+body.mogg-mini .mt-select,body.mogg-mini .mt-preview {padding:7px 9px}
+body.mogg-mini .mt-dialog.modal-card {padding:15px;max-height:calc(100vh - 24px)}
+@media(prefers-reduced-motion:reduce){.mt-btn,.mt-small{transition:none}}

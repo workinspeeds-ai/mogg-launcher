@@ -1,0 +1,31 @@
+#frSessions { flex:none; }
+#frSessions:hover { color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); }
+#frSessions svg { width:19px; height:19px; }
+.ms-dialog { display:flex; flex-direction:column; }
+.ms-dialog .m-head,.ms-dialog .ms-foot { flex:none; }
+.ms-dialog .m-head > div { flex:1; }
+.ms-list { display:flex; flex-direction:column; gap:10px; min-height:0; overflow:auto; padding:2px; }
+.ms-item { display:grid; grid-template-columns:38px minmax(0,1fr) auto; align-items:center; gap:14px; padding:15px; border-radius:17px; border:1px solid var(--line); background:rgba(127,127,150,.06); }
+.ms-current { background:color-mix(in srgb,var(--accent) 6%,transparent); border-color:color-mix(in srgb,var(--accent) 35%,transparent); }
+.ms-device { width:38px; height:38px; display:grid; place-items:center; border-radius:12px; color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); }
+.ms-device svg { width:21px; height:21px; }
+.ms-title,.ms-actions,.ms-foot { display:flex; align-items:center; gap:9px; }
+.ms-title { flex-wrap:wrap; gap:6px 10px; font-size:14px; overflow-wrap:anywhere; }
+.ms-online { color:var(--accent); font-size:11px; font-weight:750; }
+.ms-item p,.ms-foot { color:var(--muted); line-height:1.55; font-size:12px; overflow-wrap:anywhere; }
+.ms-item p { margin:4px 0 0; }
+.ms-end { color:#ff9caa; font-size:12px; }
+.ms-end[hidden] { display:none; }
+.ms-confirm { grid-column:1/-1; font-size:14px; padding-top:10px; border-top:1px solid var(--line); }
+.ms-actions { margin-top:12px; justify-content:flex-end; }
+.ms-signout.btn { color:#29050b; background:#ff99a7; }
+.ms-foot { margin-top:16px; justify-content:space-between; }
+@media (max-width:1080px) {
+  .fr-top:has(#frSessions) { gap:10px; flex-wrap:wrap; }
+  .fr-top:has(#frSessions) .fr-add { min-width:225px; }
+  .fr-top:has(#frSessions) .fr-add input { min-width:65px; }
+}
+@media (max-width:550px) {
+  .ms-item { grid-template-columns:38px minmax(0,1fr); }
+  .ms-end { grid-column:2; justify-self:start; }
+}

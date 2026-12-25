@@ -1,0 +1,27 @@
+.cp-dialog { width:min(580px,94vw); max-height:86vh; display:flex; flex-direction:column; }
+.cp-dialog .m-head { flex:none; }
+.cp-body,.cp-list,.cp-item { display:flex; flex-direction:column; gap:12px; min-width:0; }
+.cp-body { padding:18px 22px 22px; min-height:0; overflow:auto; font-size:14px; }
+.cp-body h3,.cp-body p { margin:0; line-height:1.45; overflow-wrap:anywhere; }
+.cp-body small,.cp-expire { color:var(--muted); font-size:12px; }
+.cp-expire { font-size:11px; }
+.cp-row { display:flex; align-items:center; gap:9px; flex-wrap:wrap; justify-content:space-between; }
+.cp-row :is(input,textarea,select) { min-width:0; flex:auto; background:rgba(127,127,150,.09); border:1px solid var(--line); color:var(--text); font:inherit; border-radius:11px; padding:11px; outline:none; }
+.cp-row :is(input,textarea,select):focus { border-color:var(--accent); }
+.cp-row option { background:#151520; color:#fff; }
+.cp-row input[type=search] { flex:1 1 140px; }
+.cp-row textarea { resize:vertical; min-height:54px; max-height:160px; }
+.cp-item { padding:13px 15px; border-radius:14px; background:rgba(145,145,175,.07); text-align:left; color:inherit; border:1px solid var(--line); gap:8px; flex:none; }
+.cp-item img,.cp-item audio { object-fit:contain; max-width:100%; max-height:280px; border-radius:10px; }
+.cp-item .btn { align-self:flex-start; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+.cp-text,.fr-msg .fr-msg-t { user-select:text; -webkit-user-select:text; cursor:text; white-space:pre-wrap; overflow-wrap:anywhere; }
+button.cp-item { cursor:pointer; transition:background .18s,border-color .18s; }
+button.cp-item .cp-text { cursor:pointer; }
+button.cp-item:hover { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,transparent); }
+.cp-icon { flex:none; color:var(--muted); }
+.cp-icon svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.cp-icon:hover,.cp-active,.cp-hint { color:var(--accent); }
+.cp-hint { text-align:left; padding:6px 15px; background:color-mix(in srgb,var(--accent) 8%,transparent); border:0; font-size:12px; cursor:pointer; }
+.cp-hint[hidden] { display:none; }
+@media (max-width:1100px) { .fr-chat-form,.fr-chat-head,.fr-top { gap:5px; } .fr-chat-form { padding-inline:8px; } }
+

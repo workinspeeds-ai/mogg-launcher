@@ -1,0 +1,58 @@
+package dev.mogg.menu.mixin;
+
+import dev.mogg.menu.Hooks;
+import net.minecraft.class_11909;
+import net.minecraft.class_2561;
+import net.minecraft.class_332;
+import net.minecraft.class_339;
+import net.minecraft.class_364;
+import net.minecraft.class_437;
+import net.minecraft.class_442;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(class_442.class)
+public abstract class TitleScreenMixin extends class_437 {
+   protected TitleScreenMixin(class_2561 title) {
+      super(title);
+   }
+
+   @Inject(method = "method_25426", at = @At("TAIL"))
+   private void moggmenu$init(CallbackInfo ci) {
+      int bottom = 0;
+      int right = 0;
+
+      for (int pass = 0; pass < 2; pass++) {
+         for (class_364 l : this.method_25396()) {
+            if (l instanceof class_339 w) {
+               int y = w.method_46427();
+               int h = w.method_25364();
+               if (y + h < this.field_22790 - 8) {
+                  if (pass == 0) {
+                     bottom = Math.max(bottom, y + h);
+                  } else if (y + h == bottom) {
+                     right = Math.max(right, w.method_46426() + w.method_25368());
+                  }
+               }
+            }
+         }
+      }
+
+      Hooks.titleInit(bottom, right, this.field_22789, this.field_22790);
+   }
+
+   @Inject(method = "method_25394", at = @At("TAIL"))
+   private void moggmenu$cards(class_332 g, int mx, int my, float pt, CallbackInfo ci) {
+      Hooks.cards(g, mx, my);
+   }
+
+   @Inject(method = "method_25402", at = @At("HEAD"), cancellable = true)
+   private void moggmenu$click(class_11909 e, boolean dbl, CallbackInfoReturnable<Boolean> cir) {
+      if (Hooks.click(e.comp_4798(), e.comp_4799(), e.method_74245())) {
+         cir.setReturnValue(true);
+      }
+   }
+}

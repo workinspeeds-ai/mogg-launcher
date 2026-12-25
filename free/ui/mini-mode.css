@@ -1,0 +1,84 @@
+.mini-tabs { display:none; }
+.tb-actions #btnMini {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: auto; gap: 7px; padding: 0 12px; margin-right: 8px; white-space: nowrap;
+  font-size: 13px; font-weight: 700; color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.tb-actions #btnMini svg { width: 18px; height: 18px; flex: none; }
+.tb-actions #btnMini:is(:hover,:focus-visible) {
+  background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--text);
+}
+@media (max-width: 640px) {
+  .titlebar #appVersion { display: none; }
+  .tb-actions #btnMini { padding: 0 8px; margin-right: 2px; gap: 5px; }
+}
+body.mogg-mini, body.mogg-mini.invite-edition[data-loader] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 46px 48px minmax(0, 1fr) 84px;
+}
+.mogg-mini .titlebar { grid-row:1; padding-inline:12px 5px; }
+.mogg-mini #btnMini { color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); }
+.mogg-mini :is(.sidebar, #btnMax, #fx, #updPill, .assistant-size, .assistant-head p),
+.mogg-mini #page-home > :not(#assistant), .mogg-mini #page-friends > .page-head,
+.mogg-mini #frCoop { display:none !important; }
+.mogg-mini #toasts { top:164px; right:20px; max-height:calc(100vh - 322px); overflow:auto; }
+.mogg-mini #toasts .toast { flex:none; }
+.mogg-mini .mini-tabs {
+  grid-area:2/1; display:flex; gap:4px; background:var(--panel);
+  border:1px solid var(--line); margin:7px 12px 0; border-radius:14px; padding:3px;
+}
+.mini-tabs button {
+  flex:1; display:flex; align-items:center; justify-content:center; gap:7px; color:var(--muted);
+  border-radius:10px; font-size:14px; font-weight:750; transition:background .16s, color .16s;
+}
+.mini-tabs button:hover { color:var(--text); }
+.mini-tabs button[aria-pressed=true] {
+  background:color-mix(in srgb, var(--accent) 15%, var(--panel-2)); color:var(--accent);
+}
+.mini-tabs span:not(:empty) {
+  border-radius:12px; min-width:19px; padding:2px 6px; background:var(--accent); color:#101017;
+  font-size:11px; font-weight:800;
+}
+.mogg-mini #main { grid-area:3/1; min-height:0; }
+.mogg-mini #main .page { padding:12px; }
+.mogg-mini #assistant {
+  height:100%; min-height:0; margin:0; border-radius:16px; padding:13px;
+  grid-template-rows:auto minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr);
+}
+.mogg-mini #assistant .assistant-log { max-height:none; min-height:0; }
+.mogg-mini #assistant .assistant-message { max-width:90%; }
+.mogg-mini .fr-hero { margin:0; padding:20px; }
+.mogg-mini .fr-top { gap:9px; flex-wrap:wrap; margin-bottom:13px; padding:12px; }
+.mogg-mini .fr-add { flex:1 0 100%; }
+.mogg-mini .fr-add input { min-width:0; max-width:none; }
+.mogg-mini .fr-card { gap:9px; padding:10px; }
+.mogg-mini :is(.fr-acts,.fr-chat-head) { gap:5px; }
+.mogg-mini .fr-acts .btn { padding:8px; }
+.mogg-mini #frBody:has(.fr-chatbox), .mogg-mini .fr-chatbox { height:100%; min-height:0; }
+.mogg-mini .fr-chat-head { padding:8px; }
+.mogg-mini .fr-chat-head .icon-btn { width:32px; height:34px; }
+.mogg-mini .fr-msgs:not(.selecting) { padding:12px; }
+.mogg-mini .fr-chat-form { gap:5px; padding:8px; }
+.mogg-mini .fr-chat-form .btn { padding-inline:12px; }
+.mogg-mini .fr-chat-form :is(.fr-mic, .cp-icon, .mi-dictate) { width:35px; }
+.mogg-mini .playbar { grid-area:4/1; gap:10px; padding:0 12px; }
+.mogg-mini .playbar :is(.player,.prof-pill), .mogg-mini .playbar.with-music .vpick { display:none; }
+.mogg-mini .playbar .vpick { flex:1 1 0; min-width:0; }
+.mogg-mini .playbar .vbtn { width:100%; min-width:0; height:62px; gap:9px; }
+.mogg-mini .playbar .vbtn-text { min-width:0; }
+.mogg-mini #vname { display:block; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+.mogg-mini .playbar .playwrap { gap:8px; flex:none; }
+.mogg-mini .playbar .play { width:165px; height:62px; border-radius:15px; }
+.mogg-mini .playbar .play .ptext { font-size:15px; }
+.mogg-mini .playbar .play .psub { max-width:148px; }
+.mogg-mini .playbar .stopbtn:not(.show) { display:none; }
+.mogg-mini .playbar .music-slot { flex:1 1 0; max-width:none; }
+.mogg-mini .playbar .music-player { height:62px; gap:8px; }
+.mogg-mini .playbar .music-art { width:42px; height:42px; }
+.mogg-mini .playbar .music-info b { font-size:13px; }
+.mogg-mini .playbar .music-eq { display:none; }
+.mogg-mini .playbar .music-keys button:not(.music-toggle) { width:29px; }
+.mogg-mini .playbar:has(.stopbtn.show) .play { width:140px; }
+.mogg-mini .playbar:has(.stopbtn.show) .play .psub { max-width:129px; }

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mogg Launcher</title>
+<style id="free-startup-paint">
+  html { background: #020305; }
+  #splash.splash-boot { position: fixed; inset: 0; z-index: 100; background: #020305; }
+</style>
+<link rel="icon" href="icon.png?v=93">
+<link rel="stylesheet" href="style.css?v=20261219panel">
+<link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="chat-themes.css">
+<link rel="stylesheet" href="music.css">
+<link rel="stylesheet" href="mini-mode.css">
+</head>
+<body data-loader="vanilla">
+
+<!-- ===== фон ===== -->
+<div class="aurora"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<canvas id="fx"></canvas>
+<div class="vignette"></div>
+
+<!-- ===== заставка ===== -->
+<div id="splash" class="splash-boot">
+  <div class="splash-scene">
+    <img class="logo-img" src="icon.png?v=93" alt="" style="width:96px;height:96px">
+  </div>
+  <div class="splash-title">Mogg<b>Launcher</b></div>
+  <div class="splash-sub" id="splashText" role="status">Загружаю версии…</div>
+  <div class="splash-bar" aria-hidden="true"><i></i></div>
+</div>
+
+<!-- ===== заголовок окна ===== -->
+<header class="titlebar pywebview-drag-region">
+  <div class="brand">
+    <div class="mini-scene"><img class="logo-img" src="icon.png?v=93" alt="" style="width:16px;height:16px"></div>
+    <span>Mogg<b>Launcher</b></span>
+    <em id="appVersion">v1.0</em>
+  </div>
+  <div class="tb-actions">
+    <button id="btnMini" type="button" aria-pressed="false" title="Мини-режим" aria-label="Мини-режим">
+      <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><rect x="11" y="11" width="7" height="5.5" rx="1" fill="currentColor"/></svg>
+    </button>
+    <button id="btnMin" title="Свернуть"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="btnMax" title="Развернуть"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
+    <button id="btnClose" class="close" title="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</header>
+
+<!-- ===== меню ===== -->
+<aside class="sidebar">
+  <nav id="nav">
+    <span class="nav-pill" id="navPill"></span>
+    <button data-page="home" class="active"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Играть</span></button>
+    <button data-page="profiles"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>Сборки</span></button>
+    <button data-page="servers"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg><span>Серверы</span></button>
+    <button data-page="friends"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.7.1 4.6 1.8 5 4.9"/></svg><span>Друзья</span><b class="badge" id="frBadge"></b></button>
+    <button data-page="shots"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span>Скриншоты</span></button>
+    <button data-page="media"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>Медиа</span><b class="badge live" id="mdBadge"></b></button>
+    <button data-page="console"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Консоль</span><b class="badge" id="errBadge"></b></button>
+    <button data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Настройки</span></button>
+    <button data-page="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>О лаунчере</span></button>
+  </nav>
+</aside>
+
+<!-- ===== страницы ===== -->
+<main id="main">
+
+  <!-- Главная -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="chip reveal"><span class="pulse-dot"></span>Minecraft Java Edition · 1.12.1 — <span id="chipLatest">…</span></div>
+        <h1 class="title" id="heroTitle"><span class="line" data-text="MOGG"></span><span class="line grad" data-text="LAUNCHER"></span></h1>
+        <p class="typer reveal"><span id="typer"></span><i class="caret"></i></p>
+        <div class="stats reveal">
+          <div class="stat"><b id="statRelease">—</b><span>последний релиз</span></div>
+          <div class="stat"><b id="statCount">0</b><span>версий доступно</span></div>
+          <div class="stat"><b id="statInstalled">0</b><span>установлено</span></div>
+          <div class="stat live" id="statLiveBox" title="Сколько окон Minecraft открыто сейчас"><b id="statLive">0</b><span>открыто сейчас</span></div>
+        </div>
+      </div>
+      <canvas id="dragon" aria-hidden="true"></canvas>
+      <div class="hero-right" id="heroScene"></div>
+    </div>
+
+    <div class="run-panel" id="runPanel"></div>
+
+    <section class="glass assistant" id="assistant" aria-labelledby="assistant-title">
+      <header class="assistant-head">
+        <img src="icon.png?v=93" width="40" height="40" alt="">
+        <div><h2 id="assistant-title">Помощник Mogg</h2><p>Можно спросить о чём угодно</p></div>
+        <button class="linkbtn" type="button" data-assistant-clear disabled>Новый чат</button>
+      </header>
+      <div class="assistant-log" role="log" aria-label="Чат с помощником" aria-live="polite">
+        <p class="assistant-message">Привет! О чём поговорим?</p>
+      </div>
+      <form class="assistant-form">
+        <label class="assistant-label" for="assistant-input">Сообщение помощнику</label>
+        <input id="assistant-input" maxlength="1600" autocomplete="off" placeholder="Напиши сообщение…" required>
+        <button class="btn sm" type="submit">Отправить</button>
+      </form>
+      <div class="assistant-feedback" hidden>
+        <p class="assistant-status" role="status"></p>
+        <button class="linkbtn" type="button" data-assistant-login hidden>Войти</button>
+      </div>
+    </section>
+
+    <div class="opt-banner reveal" id="optBanner">
+      <div class="opt-gauge">
+        <svg viewBox="0 0 64 64"><path class="g-track" d="M10 44 A24 24 0 1 1 54 44"/><path class="g-fill" d="M10 44 A24 24 0 1 1 54 44"/>
+          <g class="g-needle"><path d="M32 40 L32 18"/><circle cx="32" cy="40" r="4"/></g></svg>
+      </div>
+      <div class="opt-text">
+        <div class="opt-title">Оптимизация для слабых ПК <span class="opt-badge" id="optBadge">Рекомендуем</span><span class="opt-on" id="optOn">Включена</span></div>
+        <div class="opt-sub" id="optSub">Проверяю твой компьютер…</div>
+        <div class="opt-specs" id="optSpecs"></div>
+      </div>
+      <button class="btn ghost" id="optMore">Что изменится?</button>
+      <label class="switch big" title="Включить или выключить оптимизацию"><input type="checkbox" id="optToggle"><i></i></label>
+    </div>
+
+    <div class="opt-banner farm-banner reveal" id="farmBanner">
+      <div class="opt-text">
+        <div class="opt-title" id="farmTitle">Умная — фарм</div>
+        <div class="opt-sub">512 МБ heap Java на окно · до 15 FPS · пониженный приоритет Windows</div>
+        <div class="opt-sub">Для следующих запусков. Тяжёлым сборкам может не хватить памяти.</div>
+      </div>
+      <label class="switch big"><input type="checkbox" id="farmToggle" aria-labelledby="farmTitle"><i></i></label>
+    </div>
+
+    <div class="tip-card" id="tipCard" hidden>
+      <span class="tip-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></svg></span>
+      <div class="tip-body"><b>Совет дня</b><p id="tipText"></p></div>
+      <button class="btn ghost sm" id="tipNext" type="button">Ещё совет</button>
+      <button class="icon-btn tip-x" id="tipClose" type="button" title="Скрыть до завтра"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+
+    <div class="section-head reveal">
+      <h2>Загрузчик</h2>
+      <span class="muted" id="loaderHint">Выбери, во что играть</span>
+    </div>
+    <div class="loaders" id="loaders"></div>
+
+    <div class="section-head reveal"><h2>Быстрый доступ</h2></div>
+    <div class="quick reveal" id="quick">
+      <button data-folder="mods"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>Моды</button>
+      <button data-folder="resourcepacks"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 15 5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1.5"/></svg>Ресурспаки</button>
+      <button data-folder="shaderpacks"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Шейдеры</button>
+      <button data-folder="saves"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Миры</button>
+      <button data-folder="screenshots"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Скриншоты</button>
+      <button data-folder="game"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Папка игры</button>
+    </div>
+  </section>
+
+  <!-- Сборки -->
+  <section class="page" id="page-profiles">
+    <div class="page-head">
+      <div><h1 class="page-title">Сборки</h1><p class="muted">У каждой сборки своя версия, загрузчик и моды. Миры, скриншоты и ресурспаки — общие.</p></div>
+      <div class="row gap"><button class="btn ghost" id="profCode">🔑 Ввести код</button><button class="btn" id="profNew">+ Новая сборка</button></div>
+    </div>
+    <div class="prof-grid" id="profGrid"></div>
+  </section>
+
+  <!-- Серверы -->
+  <section class="page" id="page-servers">
+    <div class="page-head">
+      <div><h1 class="page-title">Серверы</h1><p class="muted">Онлайн и пинг обновляются сами. Без лицензии пустят на серверы с входом по нику — как в TLauncher.</p></div>
+      <div class="row gap"><button class="btn ghost" id="srvRefresh">Обновить</button><button class="btn" id="srvAdd">+ Добавить сервер</button></div>
+    </div>
+    <div class="srv-list" id="srvList"></div>
+  </section>
+
+  <!-- Друзья -->
+  <section class="page" id="page-shots">
+    <div class="page-head">
+      <div><h1 class="page-title">Скриншоты</h1><p class="muted" id="shSub">Снимки из игры — клавиша F2. Общие для всех сборок.</p></div>
+      <button class="btn ghost" id="shFolder">📁 Открыть папку</button>
+    </div>
+    <div id="shBody"></div>
+  </section>
+
+  <!-- Медиа -->
+  <section class="page" id="page-media">
+    <div class="page-head">
+      <div><h1 class="page-title">Медиа</h1><p class="muted">Авторы Mogg: кто сейчас в эфире, свежие видео и набор модов для съёмки.</p></div>
+    </div>
+    <div id="mdBody"></div>
+  </section>
+
+  <section class="page" id="page-friends">
+    <div class="page-head">
+      <div><h1 class="page-title">Друзья</h1><p class="muted">Добавляй друзей по нику — увидишь, кто сейчас в игре и на каком сервере.</p></div>
+    </div>
+    <div id="frBody"></div>
+  </section>
+
+  <!-- Консоль -->
+  <section class="page" id="page-console">
+    <div class="page-head">
+      <div><h1 class="page-title">Консоль</h1><p class="muted">Лог лаунчера и игры. Если что-то сломалось — ответ здесь.</p></div>
+      <div class="row gap">
+        <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="logFilter" placeholder="Фильтр…"></div>
+        <label class="switch small"><input type="checkbox" id="logErrors"><i></i><span>Только ошибки</span></label>
+        <button class="btn ghost" id="logCopy">Копировать</button>
+        <button class="btn ghost" id="logClear">Очистить</button>
+        <button class="btn ghost" id="crashInbox" hidden>Вылеты</button>
+        <button class="btn" id="reportBtn">🛟 Сообщить о проблеме</button>
+        <button class="btn ghost" data-folder="logs">Папка логов</button>
+      </div>
+    </div>
+    <div class="terminal glass" id="terminal"><div class="term-empty">Здесь появится лог, когда ты запустишь игру ✦</div></div>
+  </section>
+
+  <!-- Настройки -->
+  <section class="page" id="page-settings">
+    <div class="page-head"><div><h1 class="page-title">Настройки</h1><p class="muted">Всё сохраняется автоматически.</p></div></div>
+    <div class="settings-grid">
+      <div class="card glass span2" id="microsoftCard" style="display:none">
+        <div class="card-head"><div><h3>Minecraft: Java Edition</h3>
+          <p class="muted" id="microsoftStatus" role="status"></p></div></div>
+        <div class="m-actions">
+          <button type="button" class="btn" id="microsoftSignIn">Войти через Microsoft</button>
+          <button type="button" class="btn ghost" id="microsoftUse" style="display:none">Использовать обычный ник</button>
+          <button type="button" class="btn ghost" id="microsoftDisconnect" style="display:none">Отключить аккаунт</button>
+        </div>
+      </div>
+      <div class="card glass span2 reveal">
+        <div class="card-head"><div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.5"/><circle cx="12" cy="7.5" r="1.5"/><circle cx="15.5" cy="10" r="1.5"/><path d="M12 21a3 3 0 0 1 0-6h1.5a2 2 0 0 0 0-4"/></svg></div>
+          <div><h3>Оформление</h3><p class="muted">Тема меняет цвета, фон и частицы</p></div></div>
+        <div class="themes" id="themes"></div>
+        <div class="lang-row"><span class="sk-label">Язык / Language</span>
+          <div class="seg" id="langSeg"><button data-lang="ru">Русский</button><button data-lang="uk">Українська</button><button data-lang="en">English</button></div></div>
+        <div class="sound-row">
+          <label class="switch"><input type="checkbox" id="soundsOn"><i></i><span>Звуки интерфейса</span></label>
+          <div class="vol"><span>Тише</span><input type="range" id="soundVol" min="0" max="100" step="5"><span>Громче</span></div>
+        </div>
+      </div>
+
+      <div class="card glass span2 reveal">
+        <div class="card-head"><div class="icon-box"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 6V3M12 6V3M16 6V3M8 21v-3M12 21v-3M16 21v-3"/></svg></div>
+          <div><h3>Оперативная память</h3><p class="muted" id="ramHint">Сколько памяти отдать игре</p></div>
+          <div class="ram-value"><b id="ramValue">4.0</b><span>ГБ</span></div></div>
+        <div class="range-wrap"><input type="range" id="ram" min="1024" max="8192" step="256"><div class="range-ticks" id="ramTicks"></div></div>
+        <div class="presets" id="ramPresets"></div>
+      </div>
+
+      <div class="card glass reveal">
+        <div class="card-head"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+          <div><h3>Папка игры</h3><p class="muted">Где хранятся версии, миры и моды</p></div></div>
+        <div class="field"><input id="gameDir" spellcheck="false" readonly tabindex="-1" style="cursor:default"><button class="btn" data-folder="root" title="Открыть в проводнике">Открыть</button></div>
+      </div>
+
+      <div class="card glass reveal">
+        <div class="card-head"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 14h10a3 3 0 0 0 0-6H6zM6 8V5M16 14v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-3"/></svg></div>
+          <div><h3>Java</h3><p class="muted">Пусто — лаунчер сам скачает нужную</p></div></div>
+        <div class="field"><input id="javaPath" placeholder="Автоматически (рекомендуется)" spellcheck="false"><button class="btn" id="pickJava">Обзор</button><button class="btn ghost" id="resetJava" title="Сбросить">✕</button></div>
+      </div>
+
+      <div class="card glass reveal">
+        <div class="card-head"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg></div>
+          <div><h3>Поведение</h3><p class="muted">Как ведёт себя лаунчер</p></div></div>
+        <label class="switch"><input type="checkbox" id="hideOnLaunch"><i></i><span>Сворачивать лаунчер во время игры</span></label>
+        <label class="switch" id="seasonFxRow" hidden><input type="checkbox" id="seasonFx"><i></i><span>Новогодний снег в лаунчере</span></label>
+        <label class="switch"><input type="checkbox" id="fabricApi"><i></i><span>Ставить Fabric API автоматически</span></label>
+        <label class="switch"><input type="checkbox" id="showSnapshots"><i></i><span>Показывать снапшоты</span></label>
+        <label class="switch" title="Для трансляций и записи видео: адреса серверов, переписка и консоль размыты (наведи — покажется), в Discord без адреса сервера"><input type="checkbox" id="streamerMode"><i></i><span>🎥 Режим стримера — скрыть адреса, переписку и консоль</span></label>
+      </div>
+
+      <div class="card glass span2 reveal" id="callSet">
+        <div class="card-head"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.4-2.3 1.5a11 11 0 0 0 6.1 6.1l1.5-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></div>
+          <div><h3>Звонки</h3><p class="muted">Микрофон и звук для разговоров с друзьями</p></div></div>
+        <div class="cs-grid">
+          <div class="cs-col">
+            <span class="sk-label">Микрофон</span>
+            <div class="md-pick cs-pick" id="csMic"></div>
+            <div class="cs-test"><button class="btn ghost sm" id="csMicTest" type="button">Проверить микрофон</button>
+              <div class="cs-meter" id="csMeter"><i></i></div></div>
+            <label class="switch cs-self"><input type="checkbox" id="csSelf"><i></i><span>Слышать себя во время проверки (в наушниках)</span></label>
+          </div>
+          <div class="cs-col">
+            <span class="sk-label">Наушники или динамики</span>
+            <div class="md-pick cs-pick" id="csOut"></div>
+            <div class="cs-test"><button class="btn ghost sm" id="csOutTest" type="button">Проверить звук</button>
+              <span class="muted small" id="csOutHint"></span></div>
+          </div>
+        </div>
+        <div class="cs-ns"><span class="sk-label">Шумоподавление</span>
+          <div class="seg" id="csNs"><button data-ns="off" type="button">Выкл</button><button data-ns="basic" type="button">Обычное</button>
+            <button data-ns="rnn" type="button">Сильное</button><button data-ns="gtcrn" type="button">Максимальное</button></div>
+          <p class="muted small" id="csNsHint"></p></div>
+        <div class="cs-ns"><span class="sk-label">Когда у тебя статус «Не беспокоить»</span>
+          <div class="seg" id="csDnd"><button data-dnd="quiet" type="button">Звонить без звука</button><button data-dnd="decline" type="button">Не принимать звонки</button></div>
+          <p class="muted small" id="csDndHint"></p></div>
+      </div>
+
+      <div class="card glass reveal">
+        <div class="card-head"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+          <div><h3>Аргументы JVM</h3><p class="muted">Для опытных. Обычно не нужно</p></div></div>
+        <div class="field"><input id="jvmArgs" placeholder="например: -XX:+UseZGC" spellcheck="false"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О лаунчере -->
+  <section class="page" id="page-about">
+    <div class="about">
+      <div class="about-logo reveal">
+        <div class="scene small"><div class="floater"><img class="logo-img" src="icon.png?v=93" alt="" style="width:84px;height:84px"></div></div>
+      </div>
+      <h1 class="about-title reveal">Mogg<span class="grad-text">Launcher</span></h1>
+      <p class="muted reveal" id="aboutVersion">Версия 1.0</p>
+      <p class="reveal about-news"><button class="btn ghost sm" id="aboutNews" type="button">Что нового</button></p>
+      <div class="features">
+        <div class="feature glass reveal"><b>⚡</b><h4>Любая версия</h4><p>От 1.12.1 до самой свежей — скачивается напрямую с серверов Mojang.</p></div>
+        <div class="feature glass reveal"><b>🧩</b><h4>Модлоадеры</h4><p>Fabric, Forge, OptiFine и Forge + OptiFine ставятся в один клик.</p></div>
+        <div class="feature glass reveal"><b>☕</b><h4>Java сама</h4><p>Лаунчер скачивает нужную версию Java под каждую версию игры.</p></div>
+        <div class="feature glass reveal"><b>🗂</b><h4>Умная папка модов</h4><p>Одна папка на все версии. Лаунчер сам заметит, если мод не подходит.</p></div>
+      </div>
+      <div class="row gap center reveal">
+        <button class="btn" data-url="https://mogglauncher.fun">Наш сайт</button>
+        <button class="btn ghost" data-url="https://modrinth.com/mods">Моды на Modrinth</button>
+        <button class="btn ghost" data-url="https://www.curseforge.com/minecraft/search?class=mc-mods">CurseForge</button>
+        <button class="btn ghost" data-url="https://optifine.net/downloads">OptiFine</button>
+      </div>
+      <div class="row gap center reveal">
+        <button class="btn ghost" id="aboutReview">⭐ Оценить лаунчер</button>
+        <button class="btn ghost" id="aboutReport">🛟 Сообщить о проблеме</button>
+        <button class="btn ghost" id="aboutSnake">🐍 Змейка</button>
+      </div>
+      <p class="muted small reveal about-comm">Сообщество Mogg Launcher — новости, помощь и с кем поиграть</p>
+      <div class="row gap center reveal">
+        <button class="btn dc-btn" data-url="https://discord.gg/Mogglauncher">💬 Наш Discord-сервер</button>
+        <button class="btn ghost" data-url="https://t.me/MoggLauncher">✈️ Telegram-канал</button>
+        <button class="btn ghost" data-url="https://t.me/Mogglauncher_bot">🤖 Бот в Telegram</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== нижняя панель ===== -->
+<footer class="playbar">
+  <div class="player">
+    <div class="avatar-wrap"><img id="avatar" alt=""><span class="online"></span></div>
+    <div class="nick-box">
+      <label for="nick">Никнейм</label>
+      <input id="nick" maxlength="30" spellcheck="false" autocomplete="off">
+      <small id="microsoftPlayer" style="display:none"></small>
+    </div>
+  </div>
+
+  <button class="prof-pill" id="profPill" title="Сборки"><span class="pp-ico">🌍</span><span class="pp-text"><label>Сборка</label><span class="pp-name">Основная</span></span></button>
+
+  <div class="vpick" id="vpick">
+    <button class="vbtn" id="vbtn">
+      <div class="vbtn-text"><label>Версия</label><span id="vname">…</span></div>
+      <span class="vtag" id="vtag">Vanilla</span>
+      <svg class="chev" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
+    </button>
+    <div class="vpop glass" id="vpop">
+      <div class="vsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="vsearch" placeholder="Найти версию…" spellcheck="false"></div>
+      <div class="vlegend"><span><i class="dot fabric"></i>Fabric</span><span><i class="dot forge"></i>Forge</span><span><i class="dot optifine"></i>OptiFine</span><span><i class="ok">✓</i>установлена</span></div>
+      <div class="vlist" id="vlist"></div>
+    </div>
+  </div>
+
+  <div class="music-slot" hidden>
+    <section class="music-player" aria-label="Музыка">
+      <div class="music-art" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg>
+        <img alt="" hidden>
+      </div>
+      <div class="music-info" aria-live="polite" aria-atomic="true" translate="no">
+        <b dir="auto"></b>
+        <div><i class="music-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></i><span dir="auto"></span></div>
+      </div>
+      <div class="music-keys">
+        <button type="button" data-music="previous" title="Предыдущий трек"><svg viewBox="0 0 24 24"><path d="M5 5v14m14-13L9 12l10 6z"/></svg></button>
+        <button type="button" data-music="pause" class="music-toggle" title="Пауза"><svg viewBox="0 0 24 24"><path d="M7 6v12M17 6v12"/><path d="M7 5v14l12-7z"/></svg></button>
+        <button type="button" data-music="next" title="Следующий трек"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 6l10 6-10 6z"/></svg></button>
+      </div>
+    </section>
+  </div>
+  <div class="playwrap">
+    <div class="pstatus" id="pstatus"></div>
+    <button id="stop" class="stopbtn" title="Закрыть игру"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button>
+    <button id="play" class="play">
+      <span class="fill" id="pfill"></span>
+      <span class="shine"></span>
+      <span class="ptext" id="ptext">ИГРАТЬ</span>
+      <span class="psub" id="psub">—</span>
+    </button>
+  </div>
+</footer>
+
+<div id="modal" class="modal"><div class="modal-backdrop"></div><div class="modal-card" id="modalCard"></div></div>
+<button class="upd-pill" id="updPill"><span class="spark">✨</span><span>Доступно обновление · <b>Версия</b></span></button>
+<div id="toasts"></div>
+<script src="dragon.js?v=20261201fps"></script>
+<script src="i18n.js?v=93"></script>
+<script src="sfx.js?v=20261204theme"></script>
+<script src="app.js?v=20261219panel"></script>
+<script src="assistant.js"></script>
+<script src="servers.js?v=20261202free"></script>
+<script src="profiles.js?v=20261202free"></script>
+<script src="skins.js?v=20261201fps"></script>
+<script src="friends.js?v=2180"></script>
+<link rel="stylesheet" href="player-profile.css">
+<script src="player-profile.js"></script>
+<link rel="stylesheet" href="account-sessions.css">
+<script src="account-sessions.js"></script>
+<link rel="stylesheet" href="chat-format.css">
+<script src="chat-format.js"></script>
+<link rel="stylesheet" href="chat-tools.css">
+<script src="vendor/chat-languages/data.js"></script>
+<script src="chat-tools.js"></script>
+<link rel="stylesheet" href="chat-plus.css">
+<script src="chat-plus.js"></script>
+<script src="call.js?v=94"></script>
+<script src="call-link.js?v=2"></script>
+<script src="news.js?v=93"></script>
+<script src="gallery.js?v=93"></script>
+<script src="mediaui.js?v=93"></script>
+<script src="snake.js?v=93"></script>
+<script src="review.js?v=93"></script>
+<script src="season.js?v=93"></script>
+<script src="music.js"></script>
+<script src="mini-mode.js"></script>
+</body>
+</html>
